@@ -46,7 +46,7 @@ a {
 }
 
 .linksmnav_m a:hover{
-  color: pink;
+  color: aquamarine;
   text-decoration: underline;
 }
 
@@ -110,13 +110,13 @@ a {
 .navbar__menu ul li a {
   color: #ffffff;
   font-weight: 200;
-  font-size: 14px;
+  font-size: 16px;
   text-decoration: none;
 }
 
 .navbar__menu ul li a:hover {
   cursor: pointer;
-  opacity: 0;
+  color: aquamarine;
   -webkit-transition: all 0.45s ease-in-out;
   -moz-transition: all 0.45s ease-in-out;
   -o-transition: all 0.45s ease-in-out;
@@ -223,7 +223,7 @@ a {
 }
 
 .section__proyect_m {
-  background-color: pink;
+  background-color: aquamarine;
   margin: 0 auto;
   color: #ffffff;
   padding-top: 20px;
@@ -429,7 +429,7 @@ a {
 }
 
 .footer_m {
-  background-color: pink;
+  background-color: aquamarine;
   padding-top: 40px;
   padding-bottom: 60px;
   max-width: 100%;

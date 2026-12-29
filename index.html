@@ -6,7 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cristopher Camacho</title>
   <link rel="shortcut icon" type="image/jpg" href="./images/favicon.png">
-  <link rel="stylesheet" href="styles.css"> <!-- Enlazar el archivo de estilos -->
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="marcadores.css"> <!-- Enlazar el archivo de estilos -->
   <script src="https://kit.fontawesome.com/0c1ac8e010.js" crossorigin="anonymous"></script>
   <script src="script.js"></script>
 </head>
@@ -16,16 +17,14 @@
     <div class="navbar__menu">
       <nav class="navbar__links">
         <ul>
-          <li><a href="https://myportfolioweb.pages.dev/" class="navbar"><i class="fa-solid fa-house"></i> Inicio</a></li>
-          <li><a href="#" class="navbar"><i class="fa-solid fa-video"></i></a></li>
-          <li><a href="#" class="navbar"><i class="fa-solid fa-camera"></i></a></li>
-          <li><a href="#" class="navbar"><i class="fa-solid fa-envelope"></i></a></li>
-          <li><a href="https://www.linkedin.com/in/cristopher-camacho/" class="navbar"><i
+          <li><a href="https://myportfolioweb.pages.dev/"><i class="fa-solid fa-house"></i> Inicio</a></li>
+          <li><a href="#"><i class="fa-solid fa-video"></i></a></li>
+          <li><a href="#"><i class="fa-solid fa-camera"></i></a></li>
+          <li><a href="https://www.linkedin.com/in/cristopher-camacho/"><i
                 class="fa-brands fa-linkedin"></i></a></li>
-          <li><a href="https://www.instagram.com/cri_no_shokan/" class="navbar"><i
+          <li><a href="https://www.instagram.com/cri_no_shokan/"><i
                 class="fa-brands fa-instagram"></i></a></li>
-          <li><a href="#" class="navbar"><i class="fa-solid fa-envelope"></i></a></li>
-          <li><a href="#" class="navbar">Contact</a></li>
+          <li> <a href="mailto:kurisu.cri@gmail.com"><i class="fa-solid fa-envelope"></i> Contacto</a></li>
         </ul>
       </nav>
     </div>
@@ -52,30 +51,36 @@
       </div>
     </section>
 
-    <section class="section__proyect_m">
+    <section class="section__proyect_m section__cats">
       <div class="container">
-        <div class="links_m">
-          <div class="link_m">
-            <a href="https://www.pexels.com/"target="_blank" rel="noopener noreferrer">Pexels</a>
-            <a href="https://www.flaticon.com/"target="_blank" rel="noopener noreferrer">Flaticon</a>
-            <a href="https://origin.fontawesome.com/"target="_blank" rel="noopener noreferrer">Fonticons</a>
-            <a href="https://www.iloveimg.com/es"target="_blank" rel="noopener noreferrer">iloveimg</a>
-            <a href="https://www.virustotal.com/gui/home/upload"target="_blank" rel="noopener noreferrer">virustotal</a>
-            <a href="https://compressor.io/"target="_blank" rel="noopener noreferrer">compressor.io/</a>
-            <a href="https://ezgif.com/"target="_blank" rel="noopener noreferrer">ezgif</a>
-            <a href="https://tympanus.net/codrops/"target="_blank" rel="noopener noreferrer">Codrops</a>
-            <a href="https://www.deepl.com/es/translator"target="_blank" rel="noopener noreferrer">DeepL Translator</a>
-            <a href="https://uiverse.io/"target="_blank" rel="noopener noreferrer">uiverse</a>
-            <a href="https://pinetools.com/es/"target="_blank" rel="noopener noreferrer">Pinetools</a>
-            <a href="https://pagespeed.web.dev/"target="_blank" rel="noopener noreferrer">Pagespeed</a>
-            <a href=""target="_blank"></a>
-            <a href=""target="_blank"></a>
-            <a href=""target="_blank"></a>
-          </div>
-        </div>
-      </div>
+        <div id="nav" aria-label="Categorías"></div>
       </div>
     </section>
+
+    <div id="app">
+      <div id="home">
+        <div class="row">
+          <input id="t" placeholder="Nombre" aria-label="Nombre">
+          <input id="u" placeholder="Dirección (ejemplo.com)" aria-label="Dirección">
+          <select id="c" aria-label="Categoría"></select>
+          <button id="add" class="primary">Agregar</button>
+        </div>
+        <p id="msg" role="status"></p>
+        <div id="conf" hidden></div>
+        <div class="actions">
+          <label class="file">Importar marcadores del navegador<input type="file" id="f" accept=".html,.htm"></label>
+          <button id="wipe" title="Borrar todos los marcadores" aria-label="Borrar todos los marcadores"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" style="background:none" aria-hidden="true"><path style="background:none" d="M3 6h18M8 6V3h8v3M6 6l1 15h10l1-15M10 10v7M14 10v7"/></svg></button>
+        </div>
+      </div>
+      <input id="q" type="search" placeholder="Buscar" aria-label="Buscar">
+      <div id="list"></div>
+      <div id="cats">
+        <h3>Categorías</h3>
+        <div class="row"><input id="nc" placeholder="Nueva categoría" aria-label="Nueva categoría"><button id="addc" class="primary">Agregar categoría</button></div>
+        <ul id="clist"></ul>
+      </div>
+      <button id="login" type="button">Acceso admin</button>
+    </div>
 
     <footer class="footer_m">
       <div class="footer__container">
@@ -90,6 +95,7 @@
       </footer>
 
   </main>
+  <script src="marcadores.js"></script>
 </body>
 
 </html>

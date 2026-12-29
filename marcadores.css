@@ -1,0 +1,36 @@
+#app{max-width:680px;margin:0 auto;padding:24px 16px 40px;color:#f2f2f2;text-align:center}
+#app button,#app input,#app select,.file{font:inherit;color:#f2f2f2;background:#333;border:1px solid #4a4a4a;border-radius:8px;padding:9px 12px}
+#app button,.file{cursor:pointer}
+#app .primary{background:aquamarine;color:#292929}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:10px}
+.row input,.row select{flex:1;min-width:140px}
+.file{display:inline-block;margin:14px 0;padding:14px 24px}
+.file input{position:absolute;opacity:0;width:1px}
+.file:focus-within{outline:2px solid aquamarine}
+#q{width:100%}
+#app h2{display:inline-block;margin-top:24px;padding:4px 16px;font-size:1rem;background:aquamarine;color:#292929}
+#list ul{border-top:3px solid aquamarine;text-align:left}
+#app li{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #4a4a4a}
+#app li a,#clist span{flex:1;min-width:0;text-decoration:none;overflow-wrap:anywhere;text-align:left}
+#app small{display:block;color:#bdbdbd}
+#app li img:not(.ico){width:100%;height:auto}
+#cats{margin-top:40px}
+#cats h3{margin-bottom:10px}
+.actions{display:flex;justify-content:flex-start;align-items:center;gap:8px;margin:14px 0}
+.actions .file{margin:0}
+#app #wipe{display:flex;align-self:stretch;align-items:center}
+#wipe *{background:none}
+#nav{display:flex;justify-content:center}
+.section__cats{margin-top:0}
+.bar{display:flex;flex-wrap:wrap;justify-content:center}
+#nav button{border:0;background:none;color:#f2f2f2;font:700 19px 'Sen',sans-serif;cursor:pointer;padding:12px 18px}
+#nav button:hover{color:aquamarine}
+/* Barra del sitio en pantallas pequeñas */
+@media (max-width:768px){
+  .linksmnav_m{flex-direction:column;align-items:center;gap:1em}
+  .linksmnav_m a{text-decoration:none}
+}
+@media (max-width:600px){.navbar__menu{max-width:none}.navbar__menu ul li{padding:10px}}
+#list .ico{flex:none;width:24px;height:24px;border-radius:4px;font:700 13px/24px 'Sen',sans-serif;text-align:center;color:aquamarine;border:0;padding:0}
+#list li img:not(.ico){width:100%}
+#app #login{margin-top:40px;font-size:.8rem;color:#bdbdbd}
