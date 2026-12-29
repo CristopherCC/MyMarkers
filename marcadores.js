@@ -9,7 +9,7 @@ function save(){
   const body=JSON.stringify({items,cats});
   queue=queue.then(()=>fetch(API,{method:'PUT',headers:{'content-type':'application/json','x-admin':pass},body}))
     .then(x=>{if(!x.ok)throw 0})
-    .catch(()=>alert('No se pudieron guardar los cambios en el servidor.'));
+    .catch(()=>alert(tr('No se pudieron guardar los cambios en el servidor.')));
 }
 function fix(u){u=u.trim();if(!u)return null;if(!/^[a-z][a-z0-9+.-]*:\/\//i.test(u))u='https://'+u;try{const x=new URL(u);return /^https?:$/.test(x.protocol)?x.href:null}catch(e){return null}}
 function el(tag,text){const e=document.createElement(tag);if(text)e.textContent=text;return e}
@@ -27,7 +27,7 @@ function change(old,next){
 function catRow(n){
   const li=el('li'),name=el('span',n),ed=el('button','Editar'),del=el('button','Eliminar');
   ed.onclick=()=>{
-    if(ed.textContent==='Editar'){
+    if(ed.textContent===tr('Editar')){
       const inp=el('input');inp.value=n;inp.setAttribute('aria-label','Nuevo nombre');
       inp.onkeydown=e=>{if(e.key==='Enter')ed.click();if(e.key==='Escape')draw()};
       name.replaceWith(inp);ed.textContent='Guardar';inp.focus();return}
@@ -37,7 +37,7 @@ function catRow(n){
     change(n,v);
   };
   del.onclick=()=>{
-    if(del.textContent==='Eliminar'){del.textContent='¿Seguro?';setTimeout(()=>del.textContent='Eliminar',3000);return}
+    if(del.textContent===tr('Eliminar')){del.textContent='¿Seguro?';setTimeout(()=>del.textContent='Eliminar',3000);return}
     change(n,'');
   };
   li.append(name);if(n!=='General')li.append(ed,del);return li;
@@ -47,7 +47,7 @@ function nav(){
   $('c').replaceChildren(...all().map(n=>new Option(n)));
   $('c').value='General';
   if(all().includes(sel))$('c').value=sel;
-  $('clist').replaceChildren(...all().map(catRow));
+  $('clist').replaceChildren(...all().sort((a,b)=>(b==='General')-(a==='General')).map(catRow));
   const names=all();
   const bar=el('div');bar.className='bar';
   bar.append(...(admin?[null,'']:['']).concat(names).map(n=>{
@@ -77,7 +77,7 @@ function draw(){
       fi.onload=()=>ico.replaceWith(fi);fi.src=new URL('/favicon.ico',i.u).href;
       li.prepend(ico);
       b.onclick=()=>{
-        if(b.textContent==='Quitar'){b.textContent='¿Seguro?';setTimeout(()=>b.textContent='Quitar',3000);return}
+        if(b.textContent===tr('Quitar')){b.textContent='¿Seguro?';setTimeout(()=>b.textContent='Quitar',3000);return}
         items.splice(items.indexOf(i),1);save();draw()};
       li.append(a);if(admin)li.append(b);ul.append(li)});
     $('list').append(el('h2',name),el('div'),ul)});
@@ -86,7 +86,7 @@ $('add').onclick=()=>{
   const u=fix($('u').value);
   if(!u){$('msg').textContent='Escribe una dirección web válida.';return}
   items.push({u,t:$('t').value.trim()||new URL(u).hostname,c:$('c').value.trim()||'General'});
-  $('t').value=$('u').value='';$('msg').textContent='Marcador agregado.';setTimeout(()=>{if($('msg').textContent==='Marcador agregado.')$('msg').textContent=''},1000);save();draw();
+  $('t').value=$('u').value='';$('msg').textContent='Marcador agregado.';setTimeout(()=>{if($('msg').textContent===tr('Marcador agregado.'))$('msg').textContent=''},1000);save();draw();
 };
 const RULES=[
 ['Música',/spotify|soundcloud|deezer|tidal|bandcamp|music|flac/],
@@ -130,7 +130,7 @@ $('f').onchange=async e=>{
 let sure=0;
 $('wipe').onclick=()=>{
   if(!items.length){$('msg').textContent='No hay marcadores que borrar.';return}
-  if(Date.now()-sure>4000){sure=Date.now();$('msg').textContent='¿Seguro? Se borrarán '+items.length+' marcadores. Presiona el bote otra vez.';setTimeout(()=>{if($('msg').textContent.startsWith('¿Seguro?'))$('msg').textContent=''},4000);return}
+  if(Date.now()-sure>4000){sure=Date.now();$('msg').textContent='¿Seguro? Se borrarán '+items.length+' marcadores. Presiona el bote otra vez.';setTimeout(()=>{if($('msg').textContent.startsWith(tr('¿Seguro?')))$('msg').textContent=''},4000);return}
   sure=0;items=[];$('conf').hidden=true;$('msg').textContent='Se borraron todos los marcadores.';save();draw();
 };
 $('addc').onclick=()=>{
@@ -162,8 +162,8 @@ async function enter(p){
 }
 $('login').onclick=async()=>{
   if(admin){sessionStorage.removeItem('admin');location.reload();return}
-  const p=prompt('Contraseña de administrador');
-  if(p&&!await enter(encodeURIComponent(p)))alert('Contraseña incorrecta o servidor sin configurar.');
+  const p=prompt(tr('Contraseña de administrador'));
+  if(p&&!await enter(encodeURIComponent(p)))alert(tr('Contraseña incorrecta o servidor sin configurar.'));
 };
 load().then(()=>{const p=sessionStorage.getItem('admin');if(p)enter(p)});
 })();

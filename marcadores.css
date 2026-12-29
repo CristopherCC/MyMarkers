@@ -34,3 +34,4 @@
 #list .ico{flex:none;width:24px;height:24px;border-radius:4px;font:700 13px/24px 'Sen',sans-serif;text-align:center;color:aquamarine;border:0;padding:0}
 #list li img:not(.ico){width:100%}
 #app #login{margin-top:40px;font-size:.8rem;color:#bdbdbd}
+#lang{font:700 14px "Sen",sans-serif;color:#fff;background:none;border:1px solid aquamarine;border-radius:6px;padding:2px 8px;cursor:pointer}
